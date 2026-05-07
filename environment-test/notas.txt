@@ -1,0 +1,4 @@
+Hoy aprenderemos Git.
+Practicaremos comandos básicos.
+Usaremos ramas.
+Resolveremos conflictos.
