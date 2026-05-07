@@ -33,13 +33,90 @@ Agrega guía de configuración global de Git
 Corrige ejemplo de git push en comandos frecuentes
 ```
 
-## Hacer `pull` antes de empezar
+## Buenas prácticas con fetch, pull, merge y push
 
-Antes de trabajar, actualiza tu rama para evitar sorpresas y disminuir la posibilidad de conflictos.
+### Antes de empezar a trabajar
+
+```bash
+git switch develop
+git pull origin develop
+```
+
+Explicación:
+Primero actualiza la rama base para crear ramas nuevas desde una versión reciente.
+
+### Para crear una rama nueva
+
+```bash
+git switch -c feature/nombre-tarea
+```
+
+Explicación:
+Cada tarea debería tener su propia rama.
+
+### Antes de hacer commit
+
+```bash
+git status
+git diff
+```
+
+Explicación:
+Sirve para revisar qué archivos cambiaron y evitar subir cambios por error.
+
+### Para actualizar una rama feature con develop
+
+```bash
+git switch feature/nombre-tarea
+git fetch origin
+git merge origin/develop
+```
+
+Forma corta:
 
 ```bash
 git pull origin develop
 ```
+
+Explicación:
+Esto reduce conflictos grandes al mantener la rama actualizada.
+
+### Para subir una rama nueva
+
+```bash
+git push -u origin HEAD
+```
+
+Explicación:
+Sube la rama actual a GitHub y la conecta al remoto.
+
+### Evitar push directo a main
+
+Explicación:
+En proyectos colaborativos, `main` debería protegerse y actualizarse mediante Pull Requests.
+
+### Evitar `git push --force`
+
+Explicación:
+Puede sobrescribir cambios de otras personas.
+
+### Si realmente necesitas forzar
+
+```bash
+git push --force-with-lease
+```
+
+Explicación:
+Es más seguro que `--force`, pero igual debe usarse con cuidado.
+
+### Borrar ramas remotas después del merge
+
+```bash
+git push origin --delete feature/nombre-rama
+```
+
+Explicación:
+Ayuda a mantener limpio el repositorio remoto.
 
 ## Revisar cambios con `git status` y `git diff`
 
@@ -63,7 +140,8 @@ Los Pull Requests ayudan a revisar cambios antes de integrarlos, dejan evidencia
 Si tu rama vive varios días, conviene traer cambios desde la rama base para evitar conflictos grandes al final.
 
 ```bash
-git fetch
+git switch feature/agregar-documentacion
+git fetch origin
 git merge origin/develop
 ```
 
@@ -72,7 +150,8 @@ git merge origin/develop
 Cuando una rama ya cumplió su propósito, conviene eliminarla para mantener el repositorio ordenado.
 
 ```bash
-git branch -d feature/agregar-ejemplos
+git branch -d feature/agregar-documentacion
+git push origin --delete feature/agregar-documentacion
 ```
 
 ## Recomendación general

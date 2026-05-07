@@ -16,7 +16,7 @@ Sirve para:
 
 ## Rol de `main`
 
-`main` representa la versión más estable del proyecto. Idealmente contiene solo cambios ya revisados y listos para considerarse "correctos" o "publicables".
+`main` representa la versión más estable del proyecto. Idealmente contiene solo cambios ya revisados y listos para considerarse correctos o publicables.
 
 ## Rol de `develop`
 
@@ -74,6 +74,90 @@ Ejemplo de envío al remoto:
 ```bash
 git push -u origin feature/practica-branch
 ```
+
+## GitFlow usando fetch, pull, merge y push
+
+### 1. Actualizar develop antes de crear una rama
+
+```bash
+git switch develop
+git pull origin develop
+```
+
+Así te aseguras de crear la nueva rama desde una base reciente.
+
+### 2. Crear una rama feature desde develop
+
+```bash
+git switch -c feature/agregar-documentacion
+```
+
+La nueva rama queda separada de `develop` para trabajar sin afectar a otras personas.
+
+### 3. Trabajar y guardar cambios
+
+```bash
+git status
+git add .
+git commit -m "Agregar documentación inicial"
+```
+
+La idea es guardar avances claros y fáciles de revisar.
+
+### 4. Subir la rama a GitHub
+
+```bash
+git push -u origin HEAD
+```
+
+Este comando sube la rama actual y la deja conectada con su rama remota.
+
+### 5. Abrir Pull Request
+
+Explicación:
+Crear un Pull Request desde:
+
+```txt
+feature/agregar-documentacion → develop
+```
+
+Así el equipo puede revisar el cambio antes de integrarlo.
+
+### 6. Actualizar la feature si develop avanzó
+
+```bash
+git switch feature/agregar-documentacion
+git fetch origin
+git merge origin/develop
+```
+
+Forma corta:
+
+```bash
+git pull origin develop
+```
+
+Esto evita que la rama quede muy atrasada respecto de `develop`.
+
+### 7. Integrar develop hacia main
+
+Recomendado mediante Pull Request:
+
+```txt
+develop → main
+```
+
+Comando local solo como referencia:
+
+```bash
+git switch main
+git pull origin main
+git merge develop
+git push origin main
+```
+
+Advertencia:
+En equipos reales, lo más sano es integrar `develop` hacia `main` con Pull Request y revisión.
 
 ## Importante para este taller
 

@@ -30,13 +30,105 @@ git switch -c feature/nueva-rama
 git branch -d feature/nueva-rama
 ```
 
-## Traer cambios
+## Fetch, Pull, Merge y Push
+
+### Fetch
 
 ```bash
-git fetch
+git fetch origin
+```
+
+Trae información nueva desde GitHub sin mezclar cambios.
+
+### Pull
+
+```bash
 git pull origin develop
-git merge develop
+```
+
+Trae cambios desde `develop` remoto y los mezcla en la rama actual.
+
+### Merge
+
+```bash
+git merge nombre-rama
+```
+
+Mezcla una rama dentro de la rama actual.
+
+### Push básico
+
+```bash
+git push
+```
+
+Sube cambios si la rama ya está conectada.
+
+### Push de rama específica
+
+```bash
+git push origin nombre-rama
+```
+
+Sube una rama específica.
+
+### Push con upstream
+
+```bash
+git push -u origin nombre-rama
+```
+
+Sube una rama nueva y la conecta al remoto.
+
+### Push recomendado para ramas nuevas
+
+```bash
+git push -u origin HEAD
+```
+
+Sube la rama actual sin escribir su nombre.
+
+### Eliminar rama remota
+
+```bash
+git push origin --delete nombre-rama
+```
+
+Elimina una rama remota en GitHub.
+
+### Actualizar feature con develop
+
+```bash
+git switch feature/mi-rama
+git fetch origin
 git merge origin/develop
+```
+
+Forma corta:
+
+```bash
+git pull origin develop
+```
+
+### Integrar rama local en otra
+
+```bash
+git switch rama-que-recibe
+git merge rama-que-entrega
+```
+
+### Resolver conflicto
+
+```bash
+git status
+git add archivo.txt
+git commit
+```
+
+### Cancelar merge con conflicto
+
+```bash
+git merge --abort
 ```
 
 ## Diferencias
@@ -45,16 +137,6 @@ git merge origin/develop
 git diff
 git diff --staged
 git diff main..develop
-```
-
-## Conflictos
-
-```bash
-git status
-git diff
-git add archivo
-git commit
-git merge --abort
 ```
 
 ## Historial

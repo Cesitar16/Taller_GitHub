@@ -11,7 +11,7 @@ Es un choque entre cambios incompatibles, normalmente cuando dos ramas modifican
 Un caso típico es este:
 
 1. Persona A modifica una línea en la rama `develop`.
-2. Persona B modifica esa misma línea en la rama `feature/...`.
+2. Persona B modifica esa misma línea en la rama `feature/login`.
 3. Luego intentan hacer merge entre ambas ramas.
 4. Git detecta que no puede decidir cuál versión dejar.
 
@@ -54,6 +54,73 @@ Este texto fue modificado por la otra rama.
 - `<<<<<<< HEAD`: inicio del cambio actual, es decir, de la rama en la que estás parado.
 - `=======`: separador entre ambas versiones.
 - `>>>>>>> nombre-rama`: final del cambio entrante, es decir, de la otra rama que estás intentando mezclar.
+
+## Conflictos relacionados con fetch, pull y merge
+
+- `git fetch` no genera conflictos porque no mezcla cambios.
+- `git merge` sí puede generar conflictos porque intenta integrar cambios.
+- `git pull` también puede generar conflictos porque internamente hace `fetch + merge`.
+
+Ejemplo con `merge`:
+
+```bash
+git merge feature/login
+```
+
+Puede generar conflicto si `feature/login` y la rama actual editaron las mismas líneas.
+
+Ejemplo con `pull`:
+
+```bash
+git pull origin develop
+```
+
+Puede generar conflicto porque intenta mezclar `origin/develop` en la rama actual.
+
+## Qué hacer si aparece un conflicto después de pull o merge
+
+Primero ejecuta:
+
+```bash
+git status
+```
+
+Luego:
+Git mostrará qué archivos están en conflicto.
+
+Después:
+Abre los archivos y busca las marcas:
+
+```text
+<<<<<<< HEAD
+=======
+>>>>>>> nombre-rama
+```
+
+Explicación:
+
+- Lo que está bajo `HEAD` corresponde a la versión de la rama actual.
+- Lo que está bajo la otra rama corresponde al cambio entrante.
+
+Opciones:
+
+- Aceptar cambio actual.
+- Aceptar cambio entrante.
+- Combinar ambos cambios.
+- Cancelar el merge.
+
+Comando para cancelar:
+
+```bash
+git merge --abort
+```
+
+Para finalizar la resolución:
+
+```bash
+git add archivo.txt
+git commit
+```
 
 ## Opciones al resolver un conflicto
 
